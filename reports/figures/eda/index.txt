@@ -1,0 +1,28 @@
+01  Customers by country (top 15)
+02  Age distribution
+03  Acquisition channel mix
+04  Account segment mix
+05  Current plan distribution
+06  Revenue mix by plan
+07  Cancellations over time
+08  Cancellations over time by plan
+09  Cancellation reasons
+10  Watch-time distribution
+11  Completion % by content type
+12  Device usage
+13  Avg watch time by device
+14  Genre popularity
+15  Monthly active viewers
+16  Churn by country
+17  Churn by plan
+18  Churn by tenure bucket
+19  Churn by engagement tier
+20  Churn by payment-failure history
+21  Churn by support-ticket volume
+22  Support ticket volume trend
+23  Resolution-time trend
+24  Complaint category frequency
+25  Complaint category vs CSAT
+26  Feedback rating distribution
+27  Failed-payment rate trend
+28  Feature correlation heatmap

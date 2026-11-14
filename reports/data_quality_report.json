@@ -1,0 +1,75 @@
+{
+  "snapshot_date": "2026-06-30",
+  "viewing_activity": {
+    "rows_raw": 66422,
+    "device_missing": 664,
+    "completion_missing": 531,
+    "watch_cap_minutes": 163.0,
+    "watch_outliers_capped": 161,
+    "session_lt_watch_fixed": 6068,
+    "session_cap_minutes": 178.0,
+    "session_outliers_capped": 161,
+    "rows_clean": 66422
+  },
+  "customers": {
+    "rows_raw": 8048,
+    "duplicate_rows_removed": 48,
+    "country_missing_raw": 409,
+    "country_imputed_from_login_location": 409,
+    "country_unknown_after": 0,
+    "age_outliers_set_null": 21,
+    "age_missing_total": 342,
+    "city_missing": 483,
+    "language_missing": 251,
+    "state_or_region_dropped_all_blank": true,
+    "rows_clean": 8000
+  },
+  "subscriptions": {
+    "rows_raw": 8875,
+    "monthly_price_differs_from_plan_catalog": 570,
+    "note": "monthly_price kept as the price actually charged for that segment; mismatches are flagged in price_matches_plan, not overwritten",
+    "plan_change_rows_with_same_plan": 610,
+    "rows_clean": 8875
+  },
+  "payments": {
+    "rows_raw": 110735,
+    "subscription_matched_by_window": 110735,
+    "subscription_matched_by_nearest_fallback": 0,
+    "subscription_unresolved": 0,
+    "amount_anomalies": {
+      "inflated_amount": 656,
+      "zero_amount": 250,
+      "prorated_or_discounted": 206
+    },
+    "amount_anomalies_total": 1112,
+    "amount_restored_to_expected_price": 906,
+    "rows_clean": 110735
+  },
+  "support_tickets": {
+    "rows_raw": 6120,
+    "invalid_dates": 61,
+    "invalid_date_examples": [
+      "2025-13-45"
+    ],
+    "pending_without_csat_expected": 1528,
+    "resolution_outliers_capped": 40,
+    "resolution_cap_hours": 84.4,
+    "rows_clean": 6120
+  },
+  "customer_feedback": {
+    "rows_raw": 5046,
+    "sentiment_label_disagrees_with_rating": 263,
+    "sentiment_mismatch_pct": 5.21,
+    "rows_clean": 5046
+  },
+  "referential_integrity": {
+    "subscriptions": 0,
+    "viewing_activity": 0,
+    "payments": 0,
+    "support_tickets": 0,
+    "customer_feedback": 0,
+    "churn_labels": 0,
+    "viewing_unknown_content": 0
+  },
+  "customers_without_churn_label": 0
+}

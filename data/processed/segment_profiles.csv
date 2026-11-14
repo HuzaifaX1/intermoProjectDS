@@ -1,0 +1,8 @@
+segment_name,customers,share_pct,churn_rate_pct,avg_engagement,avg_tenure_days,avg_failed_pay_rate,avg_csat,avg_monthly_price,avg_clv,description
+Billing-Friction Customers,491,6.14,43.38,49.64,948.02,0.26,2.97,11.03,98.85,Frequent failed payments - involuntary churn risk; fix the payment method first.
+Disengaged At-Risk,1014,12.68,32.35,20.48,1429.39,0.06,3.07,13.84,189.11,"Almost no recent viewing - highest churn exposure; needs re-activation, not discounts."
+Fading Viewers,1217,15.21,31.88,39.48,1500.34,0.06,2.95,14.06,192.41,Engagement is slipping below average; nudge with personalised content before they lapse.
+Budget Basic Subscribers,1388,17.35,22.98,54.53,1565.9,0.06,2.84,6.99,95.81,"Ad-supported low-price plan, average engagement - candidates for an upgrade offer."
+Premium Casual,1847,23.09,20.9,55.27,1509.8,0.04,2.85,18.48,254.86,Pay for Premium but engage moderately - risk of downgrade; show premium value.
+Support-Satisfied Core,1124,14.05,18.15,52.39,1427.05,0.06,4.24,13.29,179.15,"Had support contact and rated it highly - stable, loyal middle of the base."
+Engaged New Joiners,919,11.49,16.65,76.34,762.8,0.03,3.01,13.12,125.78,Recent signups who are already highly engaged - habit-building and upsell candidates.

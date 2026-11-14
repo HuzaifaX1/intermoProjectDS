@@ -1,0 +1,68 @@
+{
+  "final_model": "Gradient Boosting (HistGB) (tuned)",
+  "best_params": {
+    "clf__min_samples_leaf": 120,
+    "clf__max_iter": 150,
+    "clf__max_depth": 2,
+    "clf__learning_rate": 0.08,
+    "clf__l2_regularization": 1
+  },
+  "threshold": 0.29,
+  "threshold_max_f1": 0.25,
+  "threshold_unconstrained_value": 0.18,
+  "accuracy": 0.65125,
+  "precision": 0.35714285714285715,
+  "recall": 0.5025125628140703,
+  "f1": 0.4175365344467641,
+  "roc_auc": 0.6499866219617221,
+  "pr_auc": 0.3693254099750135,
+  "brier": 0.17745731705614617,
+  "baseline_churn_rate": 0.24875,
+  "confusion_matrix": [
+    [
+      842,
+      360
+    ],
+    [
+      198,
+      200
+    ]
+  ],
+  "n_train": 6400,
+  "n_test": 1600,
+  "cv_comparison": {
+    "Logistic Regression": {
+      "accuracy": 0.61515625,
+      "precision": 0.34625464206532286,
+      "recall": 0.6139350564854794,
+      "f1": 0.44271424465264503,
+      "roc_auc": 0.662496675268525,
+      "pr_auc": 0.3874420676267196
+    },
+    "Random Forest": {
+      "accuracy": 0.6246875000000001,
+      "precision": 0.3490133024518812,
+      "recall": 0.5875396778454682,
+      "f1": 0.43776369993231407,
+      "roc_auc": 0.6605072821960863,
+      "pr_auc": 0.3716545943152431
+    },
+    "Gradient Boosting (HistGB)": {
+      "accuracy": 0.6239062499999999,
+      "precision": 0.3509584680353966,
+      "recall": 0.6013623548431616,
+      "f1": 0.44317294555791403,
+      "roc_auc": 0.6575985347960633,
+      "pr_auc": 0.3780507694847205
+    }
+  },
+  "business_assumptions": {
+    "offer_cost": 4.0,
+    "offer_success_rate": 0.3,
+    "saved_months": 6,
+    "capacity_share": 0.35,
+    "avg_monthly_price": 13.424625000000002
+  },
+  "top_decile_churn_rate": 0.44375,
+  "top_decile_lift": 1.7839195979899496
+}

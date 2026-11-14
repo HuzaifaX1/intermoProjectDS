@@ -1,0 +1,5 @@
+,MAE,RMSE,R2,CV_R2
+Baseline (tenure x price),12.377,19.039,0.958,
+Linear Regression (Ridge),24.922,36.868,0.843,0.856
+Random Forest,9.908,13.469,0.979,0.977
+Gradient Boosting (HistGB),9.798,13.416,0.979,0.977

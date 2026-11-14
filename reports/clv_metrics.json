@@ -1,0 +1,40 @@
+{
+  "best_model": "Gradient Boosting (HistGB)",
+  "results": {
+    "Baseline (tenure x price)": {
+      "MAE": 12.376656875000004,
+      "RMSE": 19.039105734698087,
+      "R2": 0.958023885095544
+    },
+    "Linear Regression (Ridge)": {
+      "MAE": 24.92152002740975,
+      "RMSE": 36.86784440113974,
+      "R2": 0.8426000317830069,
+      "CV_R2": 0.8562667614740865
+    },
+    "Random Forest": {
+      "MAE": 9.908307594756566,
+      "RMSE": 13.468871097824092,
+      "R2": 0.9789926369174857,
+      "CV_R2": 0.9774297338989129
+    },
+    "Gradient Boosting (HistGB)": {
+      "MAE": 9.798114863479102,
+      "RMSE": 13.415817550357819,
+      "R2": 0.9791578059361357,
+      "CV_R2": 0.9774291467221948
+    }
+  },
+  "top_drivers": {
+    "monthly_price": 1.6532996208909012,
+    "customer_tenure_days": 0.43830391848589095,
+    "current_plan": 0.012415246378273922,
+    "total_watch_minutes": 0.00041557689525602753,
+    "support_ticket_count": 0.0002482811122490232,
+    "watch_recent_vs_prior_ratio": 0.00018382771772555243,
+    "watch_last_90d": 0.0001224512354433364,
+    "days_since_last_activity": 0.00011802702937084113,
+    "sessions_last_60d": 0.00011480222708074954,
+    "months_active_last6": 0.00010091914529194075
+  }
+}
