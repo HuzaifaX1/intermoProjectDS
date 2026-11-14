@@ -1,0 +1,17 @@
+# core (everything in the repo was executed with these)
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.4
+matplotlib>=3.8
+seaborn>=0.13
+joblib>=1.3
+tabulate>=0.9          # pandas .to_markdown() used by the copilot
+# app
+streamlit>=1.38
+# optional
+# xgboost>=2.0            # auto-detected by src/models/churn.py
+# shap>=0.45              # richer explanations (the app already works without it)
+# sqlalchemy>=2.0         # PostgreSQL loading
+# psycopg2-binary>=2.9    # PostgreSQL
+# chromadb>=0.5           # RAG_BACKEND=chroma
+# pytest>=8               # python -m pytest tests -q   (tests also run with: python tests/test_project.py)
