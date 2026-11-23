@@ -1,0 +1,49 @@
+// powerbi_measures.dax - paste into a measure table named _Measures (Home > Enter data)
+// Source: project brief Section 12.3. Anything that depends on the slider MUST be a measure, never a calculated column.
+// Prerequisite: What-If parameters 'Fraud Probability Threshold' (0..1, step 0.01, default 0.5)
+//               and 'Review Cost per Alert' (0..50, step 1, default 5).
+
+// ---- Base measures ------------------------------------------------------------------------
+Total Transactions = COUNTROWS ( fraud_txn )
+Actual Fraud Count = CALCULATE ( COUNTROWS ( fraud_txn ), fraud_txn[is_fraud] = 1 ) + 0
+Total Fraud Loss = CALCULATE ( SUM ( fraud_txn[amount] ), fraud_txn[is_fraud] = 1 ) + 0
+Fraud Rate % = DIVIDE ( [Actual Fraud Count], [Total Transactions] )
+Fraud Loss Share of Volume % = DIVIDE ( [Total Fraud Loss], SUM ( fraud_txn[amount] ) )
+
+// ---- Threshold-driven confusion matrix -----------------------------------------------------
+Threshold = SELECTEDVALUE ( 'Fraud Probability Threshold'[Fraud Probability Threshold], 0.50 )
+Flagged Transactions =
+VAR t = [Threshold]
+RETURN CALCULATE ( COUNTROWS ( fraud_txn ), fraud_txn[fraud_probability] >= t ) + 0
+True Positives =
+VAR t = [Threshold]
+RETURN CALCULATE ( COUNTROWS ( fraud_txn ), fraud_txn[is_fraud] = 1, fraud_txn[fraud_probability] >= t ) + 0
+False Positives =
+VAR t = [Threshold]
+RETURN CALCULATE ( COUNTROWS ( fraud_txn ), fraud_txn[is_fraud] = 0, fraud_txn[fraud_probability] >= t ) + 0
+False Negatives =
+VAR t = [Threshold]
+RETURN CALCULATE ( COUNTROWS ( fraud_txn ), fraud_txn[is_fraud] = 1, fraud_txn[fraud_probability] < t ) + 0
+True Negatives =
+VAR t = [Threshold]
+RETURN CALCULATE ( COUNTROWS ( fraud_txn ), fraud_txn[is_fraud] = 0, fraud_txn[fraud_probability] < t ) + 0
+
+// ---- Required KPI measures -----------------------------------------------------------------
+False Positive Rate = DIVIDE ( [False Positives], [False Positives] + [True Negatives] )
+Precision = DIVIDE ( [True Positives], [Flagged Transactions] )
+Recall = DIVIDE ( [True Positives], [True Positives] + [False Negatives] )
+F1 Score = DIVIDE ( 2 * [Precision] * [Recall], [Precision] + [Recall] )
+Prevented Fraud Loss =
+VAR t = [Threshold]
+RETURN CALCULATE ( SUM ( fraud_txn[amount] ), fraud_txn[is_fraud] = 1, fraud_txn[fraud_probability] >= t ) + 0
+Missed Fraud Loss = [Total Fraud Loss] - [Prevented Fraud Loss]
+Loss Capture Rate = DIVIDE ( [Prevented Fraud Loss], [Total Fraud Loss] )
+Alerts per 1,000 Transactions = DIVIDE ( [Flagged Transactions], [Total Transactions] ) * 1000
+Net Benefit = [Prevented Fraud Loss] - [False Positives] * [Review Cost per Alert Value]
+
+// ---- Comparison against the default threshold of 0.50 ---------------------------------------
+Flagged @ 0.50 = CALCULATE ( COUNTROWS ( fraud_txn ), fraud_txn[fraud_probability] >= 0.50 )
+Flagged Change vs 0.50 = [Flagged Transactions] - [Flagged @ 0.50]
+
+// ---- Row-level flag for table visuals (use as visual-level filter: Is Flagged is 1) ----------
+Is Flagged = IF ( MAX ( fraud_txn[fraud_probability] ) >= [Threshold], 1, 0 )
